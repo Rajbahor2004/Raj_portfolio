@@ -1,48 +1,371 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rajbahor Saket - Portfolio</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #05070a, #0b0f16, #111720);
+        background-size: 400% 400%;
+        animation: bgMove 12s infinite alternate ease-in-out;
+        color: #c9d1d9;
+        overflow-x: hidden;
+    }
+    @keyframes bgMove {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 100% 50%; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 240px;
+        height: 100%;
+        background: rgba(15, 20, 28, 0.85);
+        backdrop-filter: blur(12px);
+        padding-top: 50px;
+        box-shadow: 2px 0 15px rgba(0,0,0,0.6);
+    }
+    .sidebar a {
+        display: block;
+        padding: 16px 24px;
+        color: #58a6ff;
+        text-decoration: none;
+        font-size: 18px;
+        letter-spacing: 1px;
+        transition: 0.4s;
+    }
+    .sidebar a:hover {
+        background: rgba(32, 40, 52, 0.7);
+        padding-left: 36px;
+        color: #8ae1ff;
+    }
+
+    /* Main */
+    .main {
+        margin-left: 260px;
+        padding: 30px;
+    }
+
+    /* Typing Effect */
+    .typing {
+        background: linear-gradient(90deg, #58a6ff, #79c0ff, #8ae1ff);
+        -webkit-background-clip: text;
+        color: transparent;
+        font-size: 42px;
+        font-weight: 700;
+        border-right: 3px solid #58a6ff;
+        white-space: nowrap;
+        overflow: hidden;
+        width: 0;
+        animation: typing 3.5s steps(40, end) forwards, blink 0.7s infinite;
+    }
+    @keyframes typing { from { width: 0; } to { width: 100%; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    /* Sections */
+    .section {
+        background: rgba(18, 22, 30, 0.9);
+        padding: 30px;
+        margin-bottom: 35px;
+        border-radius: 18px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.5);
+        transform: translateY(25px);
+        opacity: 0;
+        animation: fadeUp 1s ease forwards;
+    }
+    @keyframes fadeUp {
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    h2 { color: #79c0ff; font-size: 28px; }
+
+    /* Profile Photo */
+    .profile-pic {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        margin-bottom: 15px;
+        border: 4px solid transparent;
+        background: linear-gradient(45deg, #58a6ff, #8ae1ff, #58a6ff) border-box;
+        box-shadow: 0 0 20px rgba(88,166,255,0.4);
+        transition: 0.4s ease-in-out;
+    }
+    .profile-pic:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 35px rgba(88,166,255,0.8);
+        border-color: #79c0ff;
+    }
+    
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Cards */
+    ul li {
+        margin-bottom: 12px;
+        padding: 10px 14px;
+        background: #0f141b;
+        display: inline-block;
+        border-radius: 10px;
+        box-shadow: 0 0 12px rgba(88,166,255,0.25);
+        transition: 0.3s;
+    }
+    ul li:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 0 20px rgba(88,166,255,0.5);
+    }
+
+    /* Project Cards 3D */
+    .project-card {
+        background: rgba(20, 25, 35, 0.9);
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+        box-shadow: 0 0 15px rgba(88,166,255,0.3);
+        transition: 0.4s;
+        transform: perspective(700px) rotateX(0deg);
+    }
+    .project-card:hover {
+        transform: perspective(700px) rotateX(8deg) translateY(-6px);
+        box-shadow: 0 0 25px rgba(88,166,255,0.6);
+    }
+
+    /* Skill Circular */
+    .skill-box {
+        display: inline-block;
+        margin: 15px;
+        text-align: center;
+    }
+    .circle {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        border: 6px solid #58a6ff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 20px;
+        font-weight: bold;
+        color: #79c0ff;
+        box-shadow: 0 0 20px rgba(88,166,255,0.4);
+    }
+
+    /* Contact Icons */
+    .contact a {
+        display: block;
+        padding: 8px 0;
+        font-size: 18px;
+        color: #8ae1ff;
+        transition: 0.3s;
+    }
+    .contact a:hover {
+        padding-left: 10px;
+        color: white;
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 20px;
+        color: #6e7681;
+        margin-top: 40px;
+    }
+
+/* Extra Attractive Enhancements */
+.sidebar a:hover {
+    background: rgba(32,40,52,0.9);
+    box-shadow: 0 0 15px #58a6ff;
+    border-left: 4px solid #8ae1ff;
+}
+.section {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.section:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 0 35px rgba(88,166,255,0.5);
+}
+.profile-pic {
+    animation: floatPic 4s ease-in-out infinite;
+}
+@keyframes floatPic {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+/* Neon Buttons */
+.neon-btn {
+    box-shadow: 0 0 15px #00eaff;
+    transition: 0.3s;
+}
+.neon-btn:hover {
+    box-shadow: 0 0 30px #00eaff;
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .main { margin-left: 0; padding: 20px; }
+    .sidebar { width: 200px; }
+    .typing { font-size: 32px; }
+    .profile-pic { width: 130px; height: 130px; }
+}
+
+@media (max-width: 768px) {
+    .sidebar { left: -260px; transition: 0.4s; }
+    .sidebar.active { left: 0; }
+    .menu-btn { display: block; }
+    .main { margin-left: 0; padding: 20px; }
+    .typing { font-size: 28px; }
+    .profile-pic { width: 120px; height: 120px; }
+    .skill-box { display: block; margin: 20px auto; }
+}
+
+@media (max-width: 480px) {
+    .typing { font-size: 24px; }
+    h2 { font-size: 22px; }
+    .section { padding: 20px; }
+    ul li { display: block; width: 100%; }
+    .project-card { font-size: 14px; }
+}
+</style>
 </head>
 <body>
-    
 
-<div id="fdiv">
-    first div 
-    <p id="fpara">
-        First para
-    </p>
+    <div class="sidebar">
+        <a href="#home">Home</a>
+        <a href="#basics">Basics (HTML/CSS/JS)</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
 
-    <div id="sdiv">
+    <div class="main">
 
-        second div  
-        <p id="spara">  
-        
-            second para
-        </p>
+        <!-- HOME -->
+        <section id="home" class="section" style="animation-delay:0.2s; text-align:center;">
+            <img src="https://via.placeholder.com/150" class="profile-pic" />
+            <h1 class="typing">Hi, I'm Rajbahor Saket</h1>
+            <p style="font-size:18px; color:#9bb6cc;">Linux Administrator • Satna, MP</p>
+
+            <!-- Resume Button -->
+            <a href="resume.pdf" download style="
+                display:inline-block;
+                margin-top:20px;
+                padding:12px 22px;
+                font-size:18px;
+                color:#fff;
+                background:linear-gradient(90deg,#007bff,#00d4ff);
+                border-radius:10px;
+                text-decoration:none;
+                box-shadow:0 0 15px rgba(0,150,255,0.5);
+                transition:0.3s;
+            " onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 25px rgba(0,200,255,0.8)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 0 15px rgba(0,150,255,0.5)';">
+                📄 Download Resume
+            </a>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section contact" style="animation-delay:0.4s;">
+            <h2>Contact</h2>
+            <a href="mailto:saketrajbahor255@gmail.com">📧 Email: saketrajbahor255@gmail.com</a>
+            <a href="tel:+919000000000">📞 Mobile: +91 9000000000</a>
+            <a href="https://www.linkedin.com/in/rajbahorsaket-319a33279" target="_blank">💼 LinkedIn Profile</a>
+        </section>
+
+        <!-- BASIC HTML CSS JS -->
+        <section id="basics" class="section" style="animation-delay:0.5s;">
+            <h2>Basic HTML, CSS & JavaScript</h2>
+            <div class="project-card"> 
+                <h3>HTML Example</h3>
+                <pre style="white-space:pre-wrap; color:#8ae1ff; background:#0f141b; padding:12px; border-radius:10px;">&lt;h1&gt;Hello World&lt;/h1&gt;
+&lt;p&gt;This is my first HTML code.&lt;/p&gt;</pre>
+            </div>
+            <div class="project-card">
+                <h3>CSS Example</h3>
+                <pre style="white-space:pre-wrap; color:#8ae1ff; background:#0f141b; padding:12px; border-radius:10px;">h1 {
+    color: skyblue;
+    text-align: center;
+}</pre>
+            </div>
+            <div class="project-card">
+                <h3>JavaScript Example</h3>
+                <pre style="white-space:pre-wrap; color:#8ae1ff; background:#0f141b; padding:12px; border-radius:10px;">document.write("JavaScript is working!");</pre>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="section" style="animation-delay:0.6s; text-align:center;">
+            <h2>Top Skills</h2>
+            <div class="skill-box"><div class="circle">90%</div>RHEL</div>
+            <div class="skill-box"><div class="circle">85%</div>VMware</div>
+            <div class="skill-box"><div class="circle">80%</div>Admin</div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience" class="section" style="animation-delay:0.8s;">
+            <h2>Experience</h2>
+            <p><strong>Kamarta Robotics Technology Pvt Ltd</strong> — Field Tech Executive (2025 - Present)</p>
+            <p><strong>Rostris Infotech Pvt. Ltd.</strong> — Linux Admin (2024)</p>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section" style="animation-delay:1s;">
+            <h2>Projects</h2>
+            <div class="project-card">Linux Automation Script</div>
+            <div class="project-card">Server Setup & Hardening</div>
+            <div class="project-card">VMware Virtual Lab Environment</div>
+        </section>
+
+        <footer>© 2025 Rajbahor Saket | Portfolio</footer>
 
     </div>
 
-</div>
+  <!-- Updated Based on Raj's Portfolio Structure -->
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p>Hi, I'm Raj — a Frontend Developer who loves creating clean, modern and responsive websites. I am learning JavaScript and improving daily to become a professional web developer.</p>
+  </section>
 
+  <section id="skills" class="section">
+    <h2>Skills</h2>
+    <ul class="skills-list">
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>Responsive Design</li>
+      <li>Git & GitHub</li>
+      <li>VS Code</li>
+    </ul>
+  </section>
 
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <div class="project-card">Portfolio Website — HTML, CSS, JavaScript</div>
+    <div class="project-card">Landing Page Design</div>
+    <div class="project-card">Calculator App</div>
+    <div class="project-card">To-Do Application</div>
+  </section>
 
+  <section id="education" class="section">
+    <h2>Education</h2>
+    <p>BCA — 2023–2026</p>
+  </section>
 
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <p>Email: saketrajbahor255@gmail.com</p>
+    <p>Phone: +91 XXXXX XXXXX</p>
+    <p>GitHub: github.com/rajbahor</p>
+  </section>
 
-
-
-
-
-
-
-
-
-
-
-    <script>
-
-
-    </script>
 </body>
 </html>
